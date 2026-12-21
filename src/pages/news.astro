@@ -4,14 +4,45 @@ import PageHero from '../components/PageHero.astro';
 
 // 占位内容：正式上线时可改为 Content Collections 驱动的动态文章
 const posts = [
-  { date: '2026-12-01', category: '公司动态', title: '网站全新上线，欢迎了解 Dynaxis', excerpt: '我们的企业门户正式与大家见面，这里将分享公司动态、行业观察与技术实践。' },
-  { date: '2026-11-15', category: '行业观察', title: '企业数字化转型中的几个常见误区', excerpt: '从实际需求出发，谈谈技术投入如何真正转化为业务价值。' },
-  { date: '2026-10-28', category: '技术实践', title: '关于工程规范与长期可维护性的思考', excerpt: '可靠的系统往往来自那些看似不起眼的日常约定。' },
+  {
+    date: '2026-12-01',
+    category: '公司动态',
+    title: '全新企业门户上线，展现外贸出口实力',
+    excerpt: '我们的新官网正式与大家见面，集中展示电子科技产品出口能力、全球客户合作案例与一站式外贸服务。',
+    image: '/images/exhibition.jpg',
+  },
+  {
+    date: '2026-11-15',
+    category: '客户合作',
+    title: '欧洲客户来访，共商智能硬件合作新机遇',
+    excerpt: '来自欧洲的合作伙伴到访公司，与我们的业务及技术团队深入交流，就新一代智能硬件产品达成合作意向。',
+    image: '/images/meeting.jpg',
+  },
+  {
+    date: '2026-10-28',
+    category: '展会回顾',
+    title: '亮相国际电子展，与全球客户面对面交流',
+    excerpt: '我们携最新消费电子与智能硬件产品参展，与来自多个国家的客户现场沟通需求，收获广泛好评。',
+    image: '/images/technical.jpg',
+  },
+  {
+    date: '2026-09-20',
+    category: '行业观察',
+    title: '电子产品出口：如何满足不同市场的合规要求',
+    excerpt: '从 CE 到 FCC，聊聊我们在帮助客户进入不同目标市场时积累的认证与合规经验。',
+    image: '/images/factory.jpg',
+  },
 ];
 ---
 
-<BaseLayout title="新闻动态 | Dynaxis" description="Dynaxis 的公司动态、行业观察与技术实践分享。">
-  <PageHero title="新闻动态" subtitle="记录我们的进展，也分享我们对行业与技术的思考。" />
+<BaseLayout
+  title="新闻动态 | Dynaxis"
+  description="了解 Dynaxis 的外贸出口动态、客户合作案例、展会回顾与电子行业观察。"
+>
+  <PageHero
+    title="新闻动态"
+    subtitle="记录我们的全球合作进展，也分享电子出口行业的观察与思考。"
+  />
 
   <section class="section">
     <div class="container">
@@ -19,12 +50,17 @@ const posts = [
         {
           posts.map((post) => (
             <article class="post card">
-              <div class="post-meta">
-                <time datetime={post.date}>{post.date}</time>
-                <span class="post-tag">{post.category}</span>
+              <div class="post-img">
+                <img src={post.image} alt={post.title} loading="lazy" />
               </div>
-              <h3>{post.title}</h3>
-              <p>{post.excerpt}</p>
+              <div class="post-content">
+                <div class="post-meta">
+                  <time datetime={post.date}>{post.date}</time>
+                  <span class="post-tag">{post.category}</span>
+                </div>
+                <h3>{post.title}</h3>
+                <p>{post.excerpt}</p>
+              </div>
             </article>
           ))
         }
@@ -36,13 +72,24 @@ const posts = [
 <style>
   .post-list {
     display: grid;
-    gap: 1.25rem;
-    max-width: 900px;
+    gap: 1.5rem;
+    max-width: 960px;
     margin-inline: auto;
   }
 
   .post {
-    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    align-items: center;
+  }
+
+  .post-img img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 8px;
   }
 
   .post-meta {
@@ -63,12 +110,19 @@ const posts = [
   }
 
   .post h3 {
-    font-size: 1.3rem;
-    margin-bottom: 0.4rem;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
   }
 
   .post p {
     color: var(--color-text-muted);
     margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .post {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
   }
 </style>

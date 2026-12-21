@@ -1,56 +1,229 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+
+const milestones = [
+  { year: '2010', title: '扬帆起航', desc: '团队成立，开始为海外客户提供电子产品的外贸服务。' },
+  { year: '2015', title: '拓展全球', desc: '业务版图扩展至欧洲与北美，建立稳定的客户网络。' },
+  { year: '2019', title: '能力升级', desc: '组建自有研发与品控团队，具备 OEM/ODM 定制能力。' },
+  { year: '2024', title: '迈向新程', desc: '服务覆盖 60+ 国家和地区，累计合作客户超 500 家。' },
+];
+
+const values = [
+  { title: '真诚沟通', desc: '用清晰的沟通建立信任，让跨境合作的每一步都可预期。' },
+  { title: '专业可靠', desc: '以扎实的行业知识与工程能力，为客户创造真实价值。' },
+  { title: '长期主义', desc: '追求可持续的伙伴关系，而非一次性的交易。' },
+];
 ---
 
-<BaseLayout title="关于我们 | Dynaxis" description="了解 Dynaxis 的团队、理念与发展历程。">
-  <PageHero title="关于我们" subtitle="专注价值，长期主义 —— 认识 Dynaxis 背后的团队与信念。" />
+<BaseLayout
+  title="关于我们 | Dynaxis"
+  description="了解 Dynaxis 的电子科技产品出口历程、全球化布局与以客户为中心的服务理念。"
+>
+  <PageHero
+    title="关于我们"
+    subtitle="15 年电子科技产品出口经验，连接中国制造与全球市场。"
+  />
 
+  <!-- 公司简介 + 实拍图 -->
   <section class="section">
-    <div class="container prose">
-      <h2>公司简介</h2>
-      <p>
-        Dynaxis 是一家专注于为客户提供产品与技术服务的团队。我们坚持以需求为起点、
-        以结果为导向，通过规范的工程实践与持续的沟通协作，帮助合作伙伴解决真实问题。
-      </p>
-      <p>
-        这里将补充公司发展历程、核心团队、企业资质与荣誉等正式介绍内容。
-      </p>
+    <div class="container about-grid">
+      <div class="about-text">
+        <span class="eyebrow">公司简介</span>
+        <h2>深耕电子出口的外贸伙伴</h2>
+        <p>
+          Dynaxis 专注于电子科技产品的出口业务，为全球客户提供从产品选型、
+          定制开发到物流交付的一站式外贸解决方案。
+        </p>
+        <p>
+          我们深知跨境合作的难点在于沟通与信任。因此，我们坚持让客户走进我们的
+          会议室与生产现场，用面对面的交流消除距离，用透明的流程建立长期信赖。
+        </p>
+        <p>
+          今天，我们的产品与服务已抵达 60 多个国家和地区，成为 500 多家海外客户
+          值得信赖的中国合作伙伴。
+        </p>
+      </div>
+      <div class="about-images">
+        <img src="/images/meeting.jpg" alt="中国团队与海外客户在会议室洽谈合作" />
+        <img src="/images/factory.jpg" alt="海外客户到访并与中国团队交流" />
+      </div>
+    </div>
+  </section>
 
-      <h2>我们的理念</h2>
-      <div class="grid grid--3 values">
-        <article class="card">
-          <h3>客户第一</h3>
-          <p>从客户的真实场景出发，衡量工作的唯一标准是是否创造价值。</p>
-        </article>
-        <article class="card">
-          <h3>诚实透明</h3>
-          <p>用清晰的沟通建立信任，让合作的每一步都可预期、可追溯。</p>
-        </article>
-        <article class="card">
-          <h3>持续精进</h3>
-          <p>保持学习与技术敏感度，把长期能力提升当作竞争力来源。</p>
-        </article>
+  <!-- 数据 -->
+  <section class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat"><strong>15+</strong><span>年出口经验</span></div>
+      <div class="stat"><strong>60+</strong><span>服务国家与地区</span></div>
+      <div class="stat"><strong>500+</strong><span>海外合作客户</span></div>
+      <div class="stat"><strong>98%</strong><span>按期交付率</span></div>
+    </div>
+  </section>
+
+  <!-- 发展历程 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">发展历程</span>
+        <h2>一步步走向全球</h2>
+        <p>每一次里程碑，都是与客户共同成长的结果。</p>
+      </div>
+      <div class="timeline">
+        {
+          milestones.map((item) => (
+            <article class="milestone">
+              <span class="year">{item.year}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 价值观 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">我们的理念</span>
+        <h2>以客户为中心的合作方式</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          values.map((item) => (
+            <article class="card">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .prose {
-    max-width: 900px;
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
   }
 
-  .prose h2 {
-    font-size: clamp(1.5rem, 3.5vw, 2rem);
-    margin-top: 1em;
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
   }
 
-  .prose p {
+  .about-text h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .about-text p {
     color: var(--color-text-muted);
   }
 
-  .values {
-    margin-top: 1.5rem;
+  .about-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .about-images img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about-images img:first-child {
+    margin-top: 2rem;
+  }
+
+  .stats-band {
+    background: var(--color-accent);
+    color: #fff;
+    padding-block: 2.5rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat strong {
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .stat span {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 0.4rem;
+  }
+
+  .section-head .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .milestone {
+    padding: 1.75rem 1.5rem;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .milestone .year {
+    display: inline-block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .milestone h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .milestone p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 1rem;
+    }
   }
 </style>

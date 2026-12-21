@@ -1,21 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+
+// 询盘可选项
+const goals = ['产品采购', 'OEM/ODM 定制', '代理合作', '其他'];
+const markets = ['欧洲', '北美', '中东', '东南亚', '其他'];
 ---
 
-<BaseLayout title="联系我们 | Dynaxis" description="联系 Dynaxis 团队，获取产品与技术服务咨询。">
-  <PageHero title="联系我们" subtitle="有任何问题或合作意向？留下信息，我们会尽快回复。" />
+<BaseLayout
+  title="联系我们 | Dynaxis"
+  description="联系 Dynaxis 外贸团队，获取电子科技产品出口方案、OEM/ODM 定制与全球交付服务。"
+>
+  <PageHero
+    title="联系我们"
+    subtitle="告诉我们您的产品需求与目标市场，48 小时内获得专属出口方案。"
+  />
 
   <section class="section">
     <div class="container contact-grid">
       <div class="contact-info">
-        <h2>联系方式</h2>
+        <h2>联系外贸团队</h2>
+        <p class="intro">
+          无论您是寻找产品供应商、希望定制自有品牌，还是开拓新的区域市场，
+          我们的多语种团队都乐意与您沟通。
+        </p>
         <ul>
           <li><strong>邮箱</strong>hello@dynaxis.cn</li>
-          <li><strong>电话</strong>13688889999</li>
+          <li><strong>电话 / 微信</strong>13688889999</li>
           <li><strong>地址</strong>中国 · 上海</li>
-          <li><strong>工作时间</strong>周一至周五 09:00 – 18:00</li>
+          <li><strong>工作时间</strong>周一至周五 09:00 – 18:00（GMT+8）</li>
         </ul>
+
+        <div class="response-box">
+          <h3>我们的响应承诺</h3>
+          <p>工作日内 48 小时回复询盘，紧急需求可通过电话或微信直接联系。</p>
+        </div>
+
         <p class="hint">
           这是静态站点的表单骨架，提交功能尚未接入。正式上线前请接入表单服务
           （如 Formspree / 自建 API）或将按钮替换为 mailto 链接。
@@ -23,20 +43,69 @@ import PageHero from '../components/PageHero.astro';
       </div>
 
       <form class="contact-form card" onsubmit="return false;">
-        <div class="field">
-          <label for="name">姓名</label>
-          <input id="name" name="name" type="text" placeholder="请输入您的姓名" required />
+        <div class="form-head">
+          <h3>发送询盘</h3>
+          <p>填写以下信息，我们会尽快与您联系。</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">姓名 *</label>
+            <input id="name" name="name" type="text" placeholder="请输入您的姓名" required />
+          </div>
+          <div class="field">
+            <label for="company"> company / 公司</label>
+            <input id="company" name="company" type="text" placeholder="您的公司名称" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">邮箱 *</label>
+            <input id="email" name="email" type="email" placeholder="请输入您的邮箱" required />
+          </div>
+          <div class="field">
+            <label for="country">国家 / 地区</label>
+            <input id="country" name="country" type="text" placeholder="您所在的国家" />
+          </div>
         </div>
         <div class="field">
-          <label for="email">邮箱</label>
-          <input id="email" name="email" type="email" placeholder="请输入您的邮箱" required />
+          <label for="goal">合作意向</label>
+          <select id="goal" name="goal">
+            {goals.map((g) => <option value={g}>{g}</option>)}
+          </select>
         </div>
         <div class="field">
-          <label for="message">留言</label>
-          <textarea id="message" name="message" rows="5" placeholder="请描述您的需求" required></textarea>
+          <label for="market">目标市场</label>
+          <select id="market" name="market">
+            {markets.map((m) => <option value={m}>{m}</option>)}
+          </select>
         </div>
-        <button class="btn btn--primary" type="submit">提交留言</button>
+        <div class="field">
+          <label for="message">需求描述 *</label>
+          <textarea id="message" name="message" rows="5" placeholder="请描述产品需求、数量规格、目标价格等，以便我们提供更准确的方案" required></textarea>
+        </div>
+        <button class="btn btn--primary" type="submit">提交询盘</button>
       </form>
+    </div>
+  </section>
+
+  <!-- 客户沟通实拍 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">沟通无障碍</span>
+        <h2>我们期待与您的下一次对话</h2>
+        <p>展会、会议、线上——无论哪种方式，我们都准备好倾听您的需求。</p>
+      </div>
+      <div class="contact-images">
+        <figure>
+          <img src="/images/dinner.jpg" alt="与海外客户在商务晚宴上轻松交流" loading="lazy" />
+          <figcaption>轻松融洽的商务交流</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/meeting.jpg" alt="与海外客户在会议室洽谈" loading="lazy" />
+          <figcaption>专业高效的会议洽谈</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -44,13 +113,18 @@ import PageHero from '../components/PageHero.astro';
 <style>
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 0.9fr 1.1fr;
     gap: 4rem;
     align-items: start;
   }
 
   .contact-info h2 {
     font-size: clamp(1.5rem, 3.5vw, 2rem);
+    margin-bottom: 1rem;
+  }
+
+  .intro {
+    color: var(--color-text-muted);
     margin-bottom: 1.5rem;
   }
 
@@ -63,14 +137,33 @@ import PageHero from '../components/PageHero.astro';
   }
 
   .contact-info li strong {
-    min-width: 5.5rem;
+    min-width: 6.5rem;
     color: var(--color-primary);
+  }
+
+  .response-box {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .response-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .response-box p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
   }
 
   .hint {
     margin-top: 1.5rem;
     padding: 1rem;
-    border-left: 3px solid var(--color-accent);
+    border-left: 3px solid var(--color-border);
     background: var(--color-bg-soft);
     font-size: 0.85rem;
     color: var(--color-text-muted);
@@ -79,6 +172,23 @@ import PageHero from '../components/PageHero.astro';
   .contact-form {
     display: grid;
     gap: 1.25rem;
+  }
+
+  .form-head h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .form-head p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
   }
 
   .field {
@@ -93,7 +203,8 @@ import PageHero from '../components/PageHero.astro';
   }
 
   input,
-  textarea {
+  textarea,
+  select {
     width: 100%;
     padding: 0.8rem 1rem;
     font: inherit;
@@ -107,7 +218,8 @@ import PageHero from '../components/PageHero.astro';
   }
 
   input:focus,
-  textarea:focus {
+  textarea:focus,
+  select:focus {
     border-color: var(--color-accent);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
   }
@@ -120,9 +232,62 @@ import PageHero from '../components/PageHero.astro';
     justify-self: start;
   }
 
+  .section-head {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .section-head .eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .section-head p {
+    color: var(--color-text-muted);
+  }
+
+  .contact-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-images figure {
+    margin: 0;
+  }
+
+  .contact-images img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-images figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
   @media (max-width: 860px) {
-    .contact-grid {
+    .contact-grid,
+    .field-row,
+    .contact-images {
       grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
       gap: 2.5rem;
     }
   }

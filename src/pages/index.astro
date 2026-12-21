@@ -1,55 +1,156 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// 占位内容：后续接入真实业务信息时，替换此数组即可
+// 客户沟通案例照片：真实的商务互动场景（中国团队 + 海外客户）
+const cases = [
+  {
+    image: '/images/exhibition.jpg',
+    scene: '国际展会',
+    title: '展会现场面对面交流',
+    desc: '在全球电子展会上与客户面对面沟通产品需求，现场演示最新智能硬件方案。',
+  },
+  {
+    image: '/images/meeting.jpg',
+    scene: '商务洽谈',
+    title: '会议室深度洽谈',
+    desc: '在会议室与客户细致讲解产品参数与合作方案，用专业赢得信任。',
+  },
+  {
+    image: '/images/factory.jpg',
+    scene: '客户来访',
+    title: '陪同客户参观交流',
+    desc: '邀请海外客户实地到访，透明化展示从研发到制造的完整能力。',
+  },
+  {
+    image: '/images/dinner.jpg',
+    scene: '商务社交',
+    title: '轻松融洽的商务晚宴',
+    desc: '在合作之外的轻松氛围中增进了解，建立长期稳定的客户伙伴关系。',
+  },
+  {
+    image: '/images/technical.jpg',
+    scene: '技术交流',
+    title: '工程师一对一技术对接',
+    desc: '技术团队与客户围绕产品细节深入探讨，确保每个技术需求都被准确理解。',
+  },
+];
+
+// 出口核心数据
+const stats = [
+  { value: '15+', label: '年出口经验' },
+  { value: '60+', label: '服务国家与地区' },
+  { value: '500+', label: '海外合作客户' },
+  { value: '98%', label: '按期交付率' },
+];
+
+// 核心优势
 const strengths = [
   {
     icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>',
-    title: '值得信赖',
-    desc: '以规范流程与透明沟通，为每一次合作提供可靠保障。',
+    title: '合规出口',
+    desc: '熟悉 CE、FCC、RoHS 等国际认证与各国清关要求，让货物顺畅抵达。',
   },
   {
-    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-    title: '专业深耕',
-    desc: '持续积累行业经验，用专业能力解决真实业务问题。',
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>',
+    title: '全球网络',
+    desc: '服务覆盖欧美、中东、东南亚等 60 多个国家和地区，本地化沟通无障碍。',
   },
   {
-    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    title: '高效交付',
-    desc: '注重结果导向，以清晰节奏推动项目按时高质量落地。',
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>',
+    title: '柔性供应链',
+    desc: '从样品打样到批量交付，支持 OEM/ODM 与定制化需求，快速响应市场。',
   },
+  {
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.8 6.5 19.5l1-6.2L3 8.9 9 8z"/></svg>',
+    title: '品质管控',
+    desc: '全流程质检与可追溯体系，每一批出货都经过严格检验，品质稳定可靠。',
+  },
+];
+
+// 主营产品
+const products = [
+  { title: '消费电子产品', desc: '智能终端、音频设备、移动配件等，覆盖主流消费电子品类。' },
+  { title: '智能硬件方案', desc: '智能家居、物联网终端与嵌入式方案，支持 ODM 定制开发。' },
+  { title: '电子元器件', desc: '连接器、模组、PCB 等基础器件，为 B 端客户提供稳定供货。' },
+];
+
+// 出口流程
+const process = [
+  { step: '01', title: '需求沟通', desc: '深入了解产品规格、目标市场与合规要求。' },
+  { step: '02', title: '方案报价', desc: '提供产品方案、样品与具有竞争力的报价。' },
+  { step: '03', title: '打样确认', desc: '快速打样并寄送样品，确认细节后进入生产。' },
+  { step: '04', title: '生产质检', desc: '全程品质管控，出货前严格检验与测试。' },
+  { step: '05', title: '物流清关', desc: '安排海运空运与清关文件，货物直达目的地。' },
+  { step: '06', title: '售后支持', desc: '长期技术支持与快速响应，陪伴客户持续成长。' },
 ];
 ---
 
 <BaseLayout
-  title="Dynaxis | 企业门户"
-  description="Dynaxis 企业门户网站 —— 以技术驱动价值，为客户提供可靠的产品与专业服务。"
+  title="Dynaxis | 电子科技产品出口合作伙伴"
+  description="Dynaxis 专注电子科技产品出口，服务全球 60+ 国家，提供 OEM/ODM 定制、合规认证与全球交付一站式外贸解决方案。"
 >
-  <!-- 首屏 -->
+  <!-- 首屏：以外贸客户沟通实拍图为背景 -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">值得信赖的合作伙伴</span>
-        <h1>以技术驱动价值<br />以专业成就未来</h1>
+        <span class="eyebrow">电子科技产品出口专家</span>
+        <h1>连接中国制造<br />与全球市场</h1>
         <p>
-          我们专注于为客户提供可靠的产品与专业服务，围绕真实需求持续创新，
-          让技术真正服务于业务增长。
+          15 年外贸出口经验，服务全球 60+ 国家和地区的客户。
+          从需求沟通、定制生产到全球交付，我们让每一次跨境合作都简单、可靠。
         </p>
         <div class="hero-actions">
-          <a href="/services/" class="btn btn--primary">了解我们的服务</a>
-          <a href="/about/" class="btn btn--ghost">关于 Dynaxis</a>
+          <a href="/contact/" class="btn btn--primary">获取出口方案</a>
+          <a href="#cases" class="btn btn--ghost">看客户合作案例</a>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="210" cy="180" r="150" fill="#e8f0fe" />
-          <circle cx="210" cy="180" r="105" fill="#d2e3fc" />
-          <rect x="120" y="110" width="180" height="130" rx="12" fill="#fff" />
-          <rect x="140" y="135" width="80" height="10" rx="5" fill="#2563eb" />
-          <rect x="140" y="160" width="140" height="8" rx="4" fill="#cbd5e1" />
-          <rect x="140" y="180" width="120" height="8" rx="4" fill="#cbd5e1" />
-          <rect x="140" y="208" width="70" height="12" rx="6" fill="#0f2c5c" />
-        </svg>
+      <div class="hero-visual">
+        <img src="/images/exhibition.jpg" alt="中国外贸团队在国际展会与海外客户交流电子产品" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 出口数据 -->
+  <section class="stats-band">
+    <div class="container stats-grid">
+      {
+        stats.map((item) => (
+          <div class="stat">
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 客户沟通案例画廊（核心板块） -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">真实合作场景</span>
+        <h2>与客户面对面，让信任发生在每一次沟通中</h2>
+        <p>
+          从展会初识到客户来访，从技术方案对接到长期伙伴关系，
+          我们用真诚与专业陪伴客户走过合作的每一步。
+        </p>
+      </div>
+      <div class="case-grid">
+        {
+          cases.map((item) => (
+            <article class="case-card">
+              <div class="case-img">
+                <img src={item.image} alt={item.title} loading="lazy" />
+                <span class="case-tag">{item.scene}</span>
+              </div>
+              <div class="case-body">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -58,13 +159,14 @@ const strengths = [
   <section class="section section--soft">
     <div class="container">
       <div class="section-head">
-        <h2>为什么选择 Dynaxis</h2>
-        <p>我们把可靠、专业与效率放在首位，让每一次合作都成为长期信任的起点。</p>
+        <span class="eyebrow">为什么选择我们</span>
+        <h2>一站式外贸出口服务能力</h2>
+        <p>从产品到交付，我们为海外客户提供端到端的解决方案。</p>
       </div>
-      <div class="grid grid--3">
+      <div class="grid grid--2">
         {
           strengths.map((item) => (
-            <article class="card">
+            <article class="card strength-card">
               <div class="card-icon" set:html={item.icon} />
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
@@ -75,68 +177,109 @@ const strengths = [
     </div>
   </section>
 
-  <!-- 关于预览 + 行动号召 -->
+  <!-- 主营产品 -->
   <section class="section">
-    <div class="container about-preview">
-      <div>
-        <span class="eyebrow">关于我们</span>
-        <h2>专注价值，长期主义</h2>
-        <p>
-          Dynaxis 始终坚持以客户需求为中心，通过扎实的工程能力与规范的协作方式，
-          为合作伙伴提供可持续的解决方案。我们相信，真正好的服务来自对细节的坚持。
-        </p>
-        <a href="/about/" class="btn btn--ghost">了解更多</a>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">主营产品</span>
+        <h2>电子科技产品出口</h2>
+        <p>聚焦电子品类，为全球客户提供高性价比产品与灵活定制服务。</p>
       </div>
-      <div class="stats">
-        <div class="stat"><strong>10+</strong><span>年行业经验</span></div>
-        <div class="stat"><strong>100+</strong><span>服务客户</span></div>
-        <div class="stat"><strong>20+</strong><span>专业成员</span></div>
+      <div class="grid grid--3">
+        {
+          products.map((item) => (
+            <article class="card">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
+  <!-- 出口服务流程 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">合作流程</span>
+        <h2>清晰透明的六步出口流程</h2>
+        <p>标准化流程 + 专人跟进，让跨境合作有保障、可预期。</p>
+      </div>
+      <div class="process-grid">
+        {
+          process.map((item) => (
+            <article class="process-item">
+              <span class="process-step">{item.step}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动号召 -->
   <section class="cta-band">
     <div class="container cta-inner">
       <div>
-        <h2>准备好开始合作了吗？</h2>
-        <p>告诉我们您的需求，我们会尽快与您联系。</p>
+        <h2>准备开拓新市场？</h2>
+        <p>告诉我们您的产品需求与目标市场，48 小时内获得专属出口方案。</p>
       </div>
-      <a href="/contact/" class="btn btn--primary">联系我们</a>
+      <a href="/contact/" class="btn btn--primary">立即联系我们的外贸团队</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero {
-    background: var(--color-bg-soft);
-    overflow: hidden;
-  }
-
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 3rem;
-    padding-block: 6rem;
-  }
-
   .eyebrow {
     display: inline-block;
     font-size: 0.85rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--color-accent);
     margin-bottom: 1rem;
   }
 
+  /* 首屏 */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f2c5c 0%, #163a75 100%);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/exhibition.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 3.5rem;
+    padding-block: 6rem;
+  }
+
+  .hero .eyebrow {
+    color: #7cb0ff;
+  }
+
   .hero h1 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    line-height: 1.25;
+    color: #fff;
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    line-height: 1.2;
     margin-bottom: 1.25rem;
   }
 
   .hero-copy > p {
-    color: var(--color-text-muted);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 1.1rem;
     max-width: 52ch;
     margin-bottom: 2rem;
@@ -148,53 +291,168 @@ const strengths = [
     gap: 1rem;
   }
 
-  .hero-visual svg {
+  .hero-actions .btn--ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .hero-actions .btn--ghost:hover {
+    color: #fff;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .hero-visual img {
     width: 100%;
-    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
   }
 
-  .about-preview {
+  /* 数据条 */
+  .stats-band {
+    background: var(--color-accent);
+    color: #fff;
+    padding-block: 2.5rem;
+  }
+
+  .stats-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .about-preview h2 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-  }
-
-  .about-preview p {
-    color: var(--color-text-muted);
-    max-width: 60ch;
-    margin-bottom: 1.5rem;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
     text-align: center;
   }
 
   .stat {
     display: flex;
     flex-direction: column;
-    padding: 1.5rem 0.5rem;
-    background: var(--color-bg-soft);
-    border-radius: var(--radius);
   }
 
   .stat strong {
-    font-size: 2rem;
-    color: var(--color-primary);
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: #fff;
   }
 
   .stat span {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 0.4rem;
   }
 
+  .section-head .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  /* 案例画廊 */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .case-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .case-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .case-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .case-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .case-card:hover .case-img img {
+    transform: scale(1.05);
+  }
+
+  .case-tag {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(15, 44, 92, 0.88);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  .case-body {
+    padding: 1.4rem 1.5rem 1.6rem;
+  }
+
+  .case-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-body p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  /* 优势卡片 */
+  .strength-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 合作流程 */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .process-item {
+    position: relative;
+    padding: 1.75rem 1.5rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .process-step {
+    display: inline-block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: rgba(37, 99, 235, 0.25);
+    line-height: 1;
+    margin-bottom: 0.9rem;
+  }
+
+  .process-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .process-item p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  /* 行动号召 */
   .cta-band {
     background: var(--color-primary);
     color: #fff;
@@ -221,12 +479,8 @@ const strengths = [
   }
 
   @media (max-width: 860px) {
-    .hero-inner,
-    .about-preview {
-      grid-template-columns: 1fr;
-    }
-
     .hero-inner {
+      grid-template-columns: 1fr;
       padding-block: 4rem;
     }
 
@@ -234,8 +488,9 @@ const strengths = [
       display: none;
     }
 
-    .about-preview {
-      gap: 2rem;
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 1rem;
     }
   }
 </style>

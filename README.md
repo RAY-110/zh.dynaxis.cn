@@ -1,6 +1,6 @@
 # Dynaxis 企业门户
 
-基于 **Astro 7** 的企业门户站点，通过 **GitHub Actions** 自动构建并发布到 **GitHub Pages**，绑定自定义域名 `www.dynaxis.cn`。
+基于 **Astro 7** 的外贸企业门户网站，定位为**电子科技产品出口**业务展示，通过 **GitHub Actions** 自动构建并发布到 **GitHub Pages**，绑定自定义域名 `www.dynaxis.cn`。
 
 ## 技术栈
 
@@ -73,10 +73,25 @@ npm run preview   # 本地预览构建产物
 - **工作流无权限**：确认仓库 Settings → Actions → General → Workflow permissions 中 Read and write 已开启（workflow 中已显式声明 `pages: write` 与 `id-token: write`）。
 - **表单不可用**：当前联系我们页面是静态骨架，需接入表单服务或后端 API 后才能真正提交。
 
+## 图片素材说明
+
+`public/images/` 下的 5 张照片为 AI 生成的**真实感商务沟通场景**（中国团队 + 海外客户），用于原型展示：
+
+| 文件 | 场景 |
+|------|------|
+| `exhibition.jpg` | 国际展会交流 |
+| `meeting.jpg` | 会议室洽谈 |
+| `factory.jpg` | 客户来访交流 |
+| `dinner.jpg` | 商务晚宴社交 |
+| `technical.jpg` | 工程师技术对接 |
+
+> 正式上线前建议替换为你们**真实的客户合作照片**，避免虚假宣传风险。替换时保持文件名一致即可，无需改动代码。
+
 ## 上线前待替换的占位内容
 
-- 公司名称、 Logo（`public/favicon.svg` 与 Header/Footer 中的 SVG）
-- 联系电话、邮箱、地址（Footer 与 contact 页面）
-- 首页数据（10+/100+/20+）、优势卡片与简介文案
-- 关于我们、产品服务、新闻动态的真实内容
+- 出口数据（15 年 / 60+ 国家 / 500+ 客户 / 98% 交付率）与首页统计数字
+- 关于我们、发展历程、产品服务、新闻动态的真实业务内容
+- 产品名称、认证资质（CE / FCC / RoHS 等）按实际业务调整
+- 联系电话（已改为 13688889999）、邮箱、地址确认
+- 询盘表单：当前为静态骨架，需接入 Formspree / 自建 API 或改为 mailto
 - 若需 SEO 增强：安装 `@astrojs/sitemap` 并生成 `robots.txt`
