@@ -1,6 +1,6 @@
 # Dynaxis 企业门户
 
-基于 **Astro 7** 的企业门户站点，通过 **GitHub Actions** 自动构建并发布到 **GitHub Pages**，绑定自定义域名 `zh.dynaxis.cn`。
+基于 **Astro 7** 的企业门户站点，通过 **GitHub Actions** 自动构建并发布到 **GitHub Pages**，绑定自定义域名 `www.dynaxis.cn`。
 
 ## 技术栈
 
@@ -51,7 +51,7 @@ npm run preview   # 本地预览构建产物
 ## 部署到 GitHub Pages
 
 1. 仓库 Settings → Pages → **Build and deployment** → Source 选择 **GitHub Actions**。
-2. 仓库 Settings → Pages → **Custom domain** 填写 `zh.dynaxis.cn` 并保存。
+2. 仓库 Settings → Pages → **Custom domain** 填写 `www.dynaxis.cn` 并保存。
 3. DNS 解析（以根域 + www 均访问为例）：
 
    | 主机记录 | 类型  | 记录值                |

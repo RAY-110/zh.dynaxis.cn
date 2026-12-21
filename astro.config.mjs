@@ -2,10 +2,10 @@ import { defineConfig } from 'astro/config';
 
 // 企业门户：纯静态输出，直接托管到 GitHub Pages。
 // site 用于生成 canonical / sitemap 的绝对地址；
-// base 为站点根路径 —— 本项目绑定自定义域名 zh.dynaxis.cn（根域），故为 '/'。
+// base 为站点根路径 —— 本项目绑定自定义域名 www.dynaxis.cn，故为 '/'。
 // 若将来改成项目页（如 https://<user>.github.io/<repo>/），需把 base 改为 '/<repo>/'。
 export default defineConfig({
-  site: 'https://zh.dynaxis.cn',
+  site: 'https://www.dynaxis.cn',
   base: '/',
   output: 'static',
   build: {
