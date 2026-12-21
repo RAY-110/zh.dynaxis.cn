@@ -1,0 +1,134 @@
+---
+const year = new Date().getFullYear();
+
+const quickLinks = [
+  { href: '/about/', label: '关于我们' },
+  { href: '/services/', label: '产品服务' },
+  { href: '/news/', label: '新闻动态' },
+  { href: '/contact/', label: '联系我们' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand" aria-label="Dynaxis 返回首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0f2c5c"></rect>
+          <path
+            d="M12 28V12h9a5 5 0 0 1 0 10h-9m9 0 7 6"
+            fill="none"
+            stroke="#fff"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-name">Dynaxis</span>
+      </a>
+      <p>专注为客户提供可靠的产品与专业服务，以技术驱动价值，以诚信赢得信赖。</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>快速导航</h3>
+      <ul>
+        {
+          quickLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>联系我们</h3>
+      <ul>
+        <li>邮箱：hello@dynaxis.cn</li>
+        <li>电话：+86 400-000-0000</li>
+        <li>地址：中国 · 上海</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} Dynaxis. 保留所有权利。</p>
+    <p>企业门户网站 · 由 Astro 驱动</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-primary);
+    color: rgba(255, 255, 255, 0.75);
+    padding-top: 4rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-brand p {
+    max-width: 32ch;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .footer-col h3 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col li {
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.8rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

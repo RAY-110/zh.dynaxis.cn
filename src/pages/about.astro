@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="关于我们 | Dynaxis" description="了解 Dynaxis 的团队、理念与发展历程。">
+  <PageHero title="关于我们" subtitle="专注价值，长期主义 —— 认识 Dynaxis 背后的团队与信念。" />
+
+  <section class="section">
+    <div class="container prose">
+      <h2>公司简介</h2>
+      <p>
+        Dynaxis 是一家专注于为客户提供产品与技术服务的团队。我们坚持以需求为起点、
+        以结果为导向，通过规范的工程实践与持续的沟通协作，帮助合作伙伴解决真实问题。
+      </p>
+      <p>
+        这里将补充公司发展历程、核心团队、企业资质与荣誉等正式介绍内容。
+      </p>
+
+      <h2>我们的理念</h2>
+      <div class="grid grid--3 values">
+        <article class="card">
+          <h3>客户第一</h3>
+          <p>从客户的真实场景出发，衡量工作的唯一标准是是否创造价值。</p>
+        </article>
+        <article class="card">
+          <h3>诚实透明</h3>
+          <p>用清晰的沟通建立信任，让合作的每一步都可预期、可追溯。</p>
+        </article>
+        <article class="card">
+          <h3>持续精进</h3>
+          <p>保持学习与技术敏感度，把长期能力提升当作竞争力来源。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 900px;
+  }
+
+  .prose h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    margin-top: 1em;
+  }
+
+  .prose p {
+    color: var(--color-text-muted);
+  }
+
+  .values {
+    margin-top: 1.5rem;
+  }
+</style>

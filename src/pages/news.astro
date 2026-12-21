@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+// 占位内容：正式上线时可改为 Content Collections 驱动的动态文章
+const posts = [
+  { date: '2026-12-01', category: '公司动态', title: '网站全新上线，欢迎了解 Dynaxis', excerpt: '我们的企业门户正式与大家见面，这里将分享公司动态、行业观察与技术实践。' },
+  { date: '2026-11-15', category: '行业观察', title: '企业数字化转型中的几个常见误区', excerpt: '从实际需求出发，谈谈技术投入如何真正转化为业务价值。' },
+  { date: '2026-10-28', category: '技术实践', title: '关于工程规范与长期可维护性的思考', excerpt: '可靠的系统往往来自那些看似不起眼的日常约定。' },
+];
+---
+
+<BaseLayout title="新闻动态 | Dynaxis" description="Dynaxis 的公司动态、行业观察与技术实践分享。">
+  <PageHero title="新闻动态" subtitle="记录我们的进展，也分享我们对行业与技术的思考。" />
+
+  <section class="section">
+    <div class="container">
+      <div class="post-list">
+        {
+          posts.map((post) => (
+            <article class="post card">
+              <div class="post-meta">
+                <time datetime={post.date}>{post.date}</time>
+                <span class="post-tag">{post.category}</span>
+              </div>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .post {
+    padding: 1.75rem 2rem;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .post-tag {
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .post h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .post p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+</style>

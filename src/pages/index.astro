@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 占位内容：后续接入真实业务信息时，替换此数组即可
+const strengths = [
+  {
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>',
+    title: '值得信赖',
+    desc: '以规范流程与透明沟通，为每一次合作提供可靠保障。',
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    title: '专业深耕',
+    desc: '持续积累行业经验，用专业能力解决真实业务问题。',
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    title: '高效交付',
+    desc: '注重结果导向，以清晰节奏推动项目按时高质量落地。',
+  },
+];
+---
+
+<BaseLayout
+  title="Dynaxis | 企业门户"
+  description="Dynaxis 企业门户网站 —— 以技术驱动价值，为客户提供可靠的产品与专业服务。"
+>
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">值得信赖的合作伙伴</span>
+        <h1>以技术驱动价值<br />以专业成就未来</h1>
+        <p>
+          我们专注于为客户提供可靠的产品与专业服务，围绕真实需求持续创新，
+          让技术真正服务于业务增长。
+        </p>
+        <div class="hero-actions">
+          <a href="/services/" class="btn btn--primary">了解我们的服务</a>
+          <a href="/about/" class="btn btn--ghost">关于 Dynaxis</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="180" r="150" fill="#e8f0fe" />
+          <circle cx="210" cy="180" r="105" fill="#d2e3fc" />
+          <rect x="120" y="110" width="180" height="130" rx="12" fill="#fff" />
+          <rect x="140" y="135" width="80" height="10" rx="5" fill="#2563eb" />
+          <rect x="140" y="160" width="140" height="8" rx="4" fill="#cbd5e1" />
+          <rect x="140" y="180" width="120" height="8" rx="4" fill="#cbd5e1" />
+          <rect x="140" y="208" width="70" height="12" rx="6" fill="#0f2c5c" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心优势 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>为什么选择 Dynaxis</h2>
+        <p>我们把可靠、专业与效率放在首位，让每一次合作都成为长期信任的起点。</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          strengths.map((item) => (
+            <article class="card">
+              <div class="card-icon" set:html={item.icon} />
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于预览 + 行动号召 -->
+  <section class="section">
+    <div class="container about-preview">
+      <div>
+        <span class="eyebrow">关于我们</span>
+        <h2>专注价值，长期主义</h2>
+        <p>
+          Dynaxis 始终坚持以客户需求为中心，通过扎实的工程能力与规范的协作方式，
+          为合作伙伴提供可持续的解决方案。我们相信，真正好的服务来自对细节的坚持。
+        </p>
+        <a href="/about/" class="btn btn--ghost">了解更多</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>10+</strong><span>年行业经验</span></div>
+        <div class="stat"><strong>100+</strong><span>服务客户</span></div>
+        <div class="stat"><strong>20+</strong><span>专业成员</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>准备好开始合作了吗？</h2>
+        <p>告诉我们您的需求，我们会尽快与您联系。</p>
+      </div>
+      <a href="/contact/" class="btn btn--primary">联系我们</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--color-bg-soft);
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 6rem;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-copy > p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero-visual svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-preview {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-preview h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .about-preview p {
+    color: var(--color-text-muted);
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0.5rem;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+  }
+
+  .stat strong {
+    font-size: 2rem;
+    color: var(--color-primary);
+  }
+
+  .stat span {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .cta-band {
+    background: var(--color-primary);
+    color: #fff;
+    padding-block: 3.5rem;
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-band h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    margin-bottom: 0.35rem;
+  }
+
+  .cta-band p {
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .hero-inner,
+    .about-preview {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-inner {
+      padding-block: 4rem;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .about-preview {
+      gap: 2rem;
+    }
+  }
+</style>

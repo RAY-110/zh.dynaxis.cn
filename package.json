@@ -1,0 +1,21 @@
+{
+  "name": "dynaxis-corporate-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dynaxis 企业门户网站 · Astro + GitHub Pages",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="联系我们 | Dynaxis" description="联系 Dynaxis 团队，获取产品与技术服务咨询。">
+  <PageHero title="联系我们" subtitle="有任何问题或合作意向？留下信息，我们会尽快回复。" />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>联系方式</h2>
+        <ul>
+          <li><strong>邮箱</strong>hello@dynaxis.cn</li>
+          <li><strong>电话</strong>+86 400-000-0000</li>
+          <li><strong>地址</strong>中国 · 上海</li>
+          <li><strong>工作时间</strong>周一至周五 09:00 – 18:00</li>
+        </ul>
+        <p class="hint">
+          这是静态站点的表单骨架，提交功能尚未接入。正式上线前请接入表单服务
+          （如 Formspree / 自建 API）或将按钮替换为 mailto 链接。
+        </p>
+      </div>
+
+      <form class="contact-form card" onsubmit="return false;">
+        <div class="field">
+          <label for="name">姓名</label>
+          <input id="name" name="name" type="text" placeholder="请输入您的姓名" required />
+        </div>
+        <div class="field">
+          <label for="email">邮箱</label>
+          <input id="email" name="email" type="email" placeholder="请输入您的邮箱" required />
+        </div>
+        <div class="field">
+          <label for="message">留言</label>
+          <textarea id="message" name="message" rows="5" placeholder="请描述您的需求" required></textarea>
+        </div>
+        <button class="btn btn--primary" type="submit">提交留言</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info li {
+    display: flex;
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .contact-info li strong {
+    min-width: 5.5rem;
+    color: var(--color-primary);
+  }
+
+  .hint {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-bg-soft);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-primary);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .contact-form button {
+    justify-self: start;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>
