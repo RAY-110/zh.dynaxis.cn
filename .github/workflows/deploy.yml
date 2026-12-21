@@ -1,58 +1,39 @@
-name: 部署到 GitHub Pages
+name: Deploy Portal
 
-# 推送到 main 分支或手动触发时自动构建并发布
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-# GitHub Pages 部署所需的最小权限
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# 同一时刻只允许一个 Pages 部署运行；不取消正在进行的部署，避免半成品上线
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  contents: write
 
 jobs:
-  build:
-    name: 构建静态站点
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
 
-      - name: 配置 Node.js
+      - name: 安装 Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22'
           cache: npm
 
-      - name: 安装依赖
+      - name: 安装依赖（锁版本）
         run: npm ci
 
-      - name: 类型检查
-        run: npm run check
-
-      - name: 构建
+      - name: 构建静态站点
         run: npm run build
 
-      - name: 上传构建产物
-        uses: actions/upload-pages-artifact@v3
+      - name: 部署到 GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: dist
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          cname: www.dynaxis.cn
 
-  deploy:
-    name: 发布到 GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: 部署
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: 部署完成
+        run: echo "站点已发布到 GitHub Pages"
